@@ -10,3 +10,4 @@ type t =
 [@@deriving sexp, compare, equal, bin_io, hash]
 
 val display_name : t -> string
+val short_display_name : t -> string

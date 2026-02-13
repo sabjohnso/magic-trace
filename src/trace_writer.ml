@@ -356,6 +356,13 @@ let write_pending_event'
   { Pending_event.symbol; kind }
   =
   let display_name = Symbol.display_name symbol in
+  let short_name = Symbol.short_display_name symbol in
+  let full_name_for_arg =
+    let max_len = Tracing_zero.Writer.max_interned_string_length in
+    if String.length display_name > max_len
+    then String.prefix display_name (max_len - 14) ^ "... [truncated]"
+    else display_name
+  in
   match kind with
   | Call { addr; offset; from_untraced } ->
     (* Adding a call is always the result of seeing something new on the top of the
@@ -363,15 +370,10 @@ let write_pending_event'
     let base_address = Int64.(addr - of_int offset) in
     let open Tracing.Trace.Arg in
     let symbol_args =
-      (* Using [Interned] may cause some issues with the 32k interned string limit, on
-         sufficiently large programs if the trace goes through a lot of different code,
-         but that'll also be a problem with the span names. This will just make it
-         happen around twice as fast. It does make the traces noticeably smaller.
-
-         The real solution is to get around to improving the interning table management
-         in the trace writer library.
-
-         ---
+      (* The full symbol name is stored as a [String] arg (using a temp slot) rather
+         than [Interned], so it doesn't consume a permanent string ID. The short name
+         used as the event name is heavily deduplicated across template instantiations,
+         dramatically reducing string ID consumption for C++ code.
 
          [base_address] might be lie in the kernel, in which case [to_int] will fail (but
          that's alright, because we wouldn't have a symbol for it in the executable's
@@ -379,15 +381,15 @@ let write_pending_event'
       let address = [ "address", Pointer addr ] in
       match symbol with
       | From_perf_map { start_addr = _; size = _; function_ = _ } ->
-        address @ [ "symbol", Interned display_name ]
+        address @ [ "symbol", String full_name_for_arg ]
       | _ ->
         (match Option.bind (Int64.to_int base_address) ~f:(Hashtbl.find t.debug_info) with
-         | None -> address @ [ "symbol", Interned display_name ]
+         | None -> address @ [ "symbol", String full_name_for_arg ]
          | Some (info : Elf.Location.t) ->
            address
            @ [ "line", Int info.line
              ; "col", Int info.col
-             ; "symbol", Interned display_name
+             ; "symbol", String full_name_for_arg
              ]
            @
              (match info.filename with
@@ -400,11 +402,11 @@ let write_pending_event'
     let args = symbol_args @ inferred_start_time_arg in
     let name =
       if t.annotate_inferred_start_times && from_untraced
-      then display_name ^ " [inferred start time]"
-      else display_name
+      then short_name ^ " [inferred start time]"
+      else short_name
     in
     write_duration_begin t ~thread:thread.thread ~name ~time ~args
-  | Ret -> write_duration_end t ~name:display_name ~time ~thread:thread.thread ~args:[]
+  | Ret -> write_duration_end t ~name:short_name ~time ~thread:thread.thread ~args:[]
   | Ret_from_untraced { reset_time } ->
     write_duration_complete
       t

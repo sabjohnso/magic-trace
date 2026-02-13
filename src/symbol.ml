@@ -21,3 +21,5 @@ let display_name = function
   | From_perf name -> name
   | From_perf_map { function_; _ } -> function_
 ;;
+
+let short_display_name t = Shorten_symbol.shorten (display_name t)

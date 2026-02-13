@@ -202,46 +202,50 @@ let%expect_test "random perfs" =
       ((pid 1) (tid 2) (process_name ("[pid=1234] [tid=456]"))
        (thread_name (main)))))
     (Interned_string (index 104) (value address))
-    (Interned_string (index 105) (value "+O\002B~h"))
-    (Interned_string (index 106) (value symbol))
+    (Interned_string (index 3) (value "+O\002B~h"))
+    (Interned_string (index 105) (value symbol))
+    (Interned_string (index 106) (value "+O\002B~h"))
     (Interned_string (index 107) (value ""))
     (Event
-     ((timestamp 13ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x38df7fb74073)) (106 (String 105))))
+     ((timestamp 13ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x38df7fb74073)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\017c\004dl\\"))
     (Interned_string (index 108) (value "\017c\004dl\\"))
     (Event
      ((timestamp 87ns) (thread 1) (category 107) (name 108)
-      (arguments ((104 (Pointer 0x70b30bb76ae5)) (106 (String 108))))
+      (arguments ((104 (Pointer 0x70b30bb76ae5)) (105 (String 3))))
       (event_type Duration_begin)))
     (Interned_string (index 109) (value [unknown]))
     (Event
      ((timestamp 0s) (thread 1) (category 107) (name 109) (arguments ())
       (event_type (Duration_complete (end_time 0s)))))
-    (Interned_string (index 110) (value "\026/"))
-    (Interned_string (index 111) (value true))
-    (Interned_string (index 112) (value inferred_start_time))
+    (Interned_string (index 3) (value "\026/"))
+    (Interned_string (index 110) (value true))
+    (Interned_string (index 111) (value inferred_start_time))
+    (Interned_string (index 112) (value "\026/"))
     (Event
-     ((timestamp 0s) (thread 1) (category 107) (name 110)
+     ((timestamp 0s) (thread 1) (category 107) (name 112)
       (arguments
-       ((104 (Pointer 0xd39111cc0c)) (106 (String 110)) (112 (String 111))))
+       ((104 (Pointer 0xd39111cc0c)) (105 (String 3)) (111 (String 110))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 166ns) (thread 1) (category 107) (name 108) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "\0188\020"))
     (Interned_string (index 113) (value "\0188\020"))
     (Event
      ((timestamp 166ns) (thread 1) (category 107) (name 113)
-      (arguments ((104 (Pointer 0x4c43bd1036db)) (106 (String 113))))
+      (arguments ((104 (Pointer 0x4c43bd1036db)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 166ns) (thread 1) (category 107) (name 113) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 166ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 166ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 166ns) (thread 1) (category 107) (name 110) (arguments ())
+     ((timestamp 166ns) (thread 1) (category 107) (name 112) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words)
     |}];
@@ -259,18 +263,19 @@ let%expect_test "random perfs" =
       ((pid 1) (tid 2) (process_name ("[pid=1234] [tid=456]"))
        (thread_name (main)))))
     (Interned_string (index 104) (value address))
-    (Interned_string (index 105) (value "\026/"))
-    (Interned_string (index 106) (value symbol))
-    (Interned_string (index 107) (value true))
-    (Interned_string (index 108) (value inferred_start_time))
+    (Interned_string (index 3) (value "\026/"))
+    (Interned_string (index 105) (value symbol))
+    (Interned_string (index 106) (value true))
+    (Interned_string (index 107) (value inferred_start_time))
+    (Interned_string (index 108) (value "\026/"))
     (Interned_string (index 109) (value ""))
     (Event
-     ((timestamp 0s) (thread 1) (category 109) (name 105)
+     ((timestamp 0s) (thread 1) (category 109) (name 108)
       (arguments
-       ((104 (Pointer 0xd39111cc0c)) (106 (String 105)) (108 (String 107))))
+       ((104 (Pointer 0xd39111cc0c)) (105 (String 3)) (107 (String 106))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 0s) (thread 1) (category 109) (name 105) (arguments ())
+     ((timestamp 0s) (thread 1) (category 109) (name 108) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words)
     |}];
@@ -293,33 +298,36 @@ let%expect_test "random perfs" =
      ((timestamp 13ns) (thread 1) (category 105) (name 104) (arguments ())
       (event_type Duration_end)))
     (Interned_string (index 106) (value address))
-    (Interned_string (index 107) (value "+O\002B~h"))
-    (Interned_string (index 108) (value symbol))
+    (Interned_string (index 3) (value "+O\002B~h"))
+    (Interned_string (index 107) (value symbol))
+    (Interned_string (index 108) (value "+O\002B~h"))
     (Event
-     ((timestamp 13ns) (thread 1) (category 105) (name 107)
-      (arguments ((106 (Pointer 0x38df7fb74073)) (108 (String 107))))
+     ((timestamp 13ns) (thread 1) (category 105) (name 108)
+      (arguments ((106 (Pointer 0x38df7fb74073)) (107 (String 3))))
       (event_type Duration_begin)))
     (Interned_string (index 109) (value [unknown]))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 109) (arguments ())
       (event_type (Duration_complete (end_time 0s)))))
+    (Interned_string (index 3) (value "\026/"))
     (Interned_string (index 110) (value true))
     (Interned_string (index 111) (value inferred_start_time))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 104)
       (arguments
-       ((106 (Pointer 0xd39111cc0c)) (108 (String 104)) (111 (String 110))))
+       ((106 (Pointer 0xd39111cc0c)) (107 (String 3)) (111 (String 110))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\017c\004dl\\"))
     (Interned_string (index 112) (value "\017c\004dl\\"))
     (Event
      ((timestamp 87ns) (thread 1) (category 105) (name 112)
-      (arguments ((106 (Pointer 0x70b30bb76ae5)) (108 (String 112))))
+      (arguments ((106 (Pointer 0x70b30bb76ae5)) (107 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 87ns) (thread 1) (category 105) (name 112) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 87ns) (thread 1) (category 105) (name 107) (arguments ())
+     ((timestamp 87ns) (thread 1) (category 105) (name 108) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words)
     |}];
@@ -337,47 +345,53 @@ let%expect_test "random perfs" =
       ((pid 1) (tid 2) (process_name ("[pid=1234] [tid=456]"))
        (thread_name (main)))))
     (Interned_string (index 104) (value address))
-    (Interned_string (index 105) (value "+O\002B~h"))
-    (Interned_string (index 106) (value symbol))
+    (Interned_string (index 3) (value "+O\002B~h"))
+    (Interned_string (index 105) (value symbol))
+    (Interned_string (index 106) (value "+O\002B~h"))
     (Interned_string (index 107) (value ""))
     (Event
-     ((timestamp 13ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x38df7fb74073)) (106 (String 105))))
+     ((timestamp 13ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x38df7fb74073)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 18ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 18ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Interned_string (index 108) (value "\026/"))
     (Event
      ((timestamp 18ns) (thread 1) (category 107) (name 108) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "+O\002B~h"))
     (Event
-     ((timestamp 18ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x4b46c9ab792e)) (106 (String 105))))
+     ((timestamp 18ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x4b46c9ab792e)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 68ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 68ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "w7&\0188\020x\\"))
     (Interned_string (index 109) (value "w7&\0188\020x\\"))
     (Event
      ((timestamp 78ns) (thread 1) (category 107) (name 109)
-      (arguments ((104 (Pointer 0x76ae90948b21)) (106 (String 109))))
+      (arguments ((104 (Pointer 0x76ae90948b21)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\026/"))
     (Interned_string (index 110) (value true))
     (Interned_string (index 111) (value inferred_start_time))
     (Event
      ((timestamp 0s) (thread 1) (category 107) (name 108)
       (arguments
-       ((104 (Pointer 0x68bf42fc6148)) (106 (String 108)) (111 (String 110))))
+       ((104 (Pointer 0x68bf42fc6148)) (105 (String 3)) (111 (String 110))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\026/"))
     (Event
      ((timestamp 0s) (thread 1) (category 107) (name 108)
-      (arguments ((104 (Pointer 0xd39111cc0c)) (106 (String 108))))
+      (arguments ((104 (Pointer 0xd39111cc0c)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\011X\024"))
     (Interned_string (index 112) (value "\011X\024"))
     (Event
      ((timestamp 124ns) (thread 1) (category 107) (name 112)
-      (arguments ((104 (Pointer 0x3bafd6d24276)) (106 (String 112))))
+      (arguments ((104 (Pointer 0x3bafd6d24276)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 124ns) (thread 1) (category 107) (name 112) (arguments ())
@@ -437,34 +451,38 @@ let%expect_test "with initial returns" =
      ((timestamp 166ns) (thread 1) (category 105) (name 107) (arguments ())
       (event_type Duration_end)))
     (Interned_string (index 108) (value address))
-    (Interned_string (index 109) (value "\011X\024\018I]"))
-    (Interned_string (index 110) (value symbol))
+    (Interned_string (index 3) (value "\011X\024\018I]"))
+    (Interned_string (index 109) (value symbol))
+    (Interned_string (index 110) (value "\011X\024\018I]"))
     (Event
-     ((timestamp 212ns) (thread 1) (category 105) (name 109)
-      (arguments ((108 (Pointer 0x3bafd6d24276)) (110 (String 109))))
+     ((timestamp 212ns) (thread 1) (category 105) (name 110)
+      (arguments ((108 (Pointer 0x3bafd6d24276)) (109 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\006\0287KS{5"))
     (Interned_string (index 111) (value "\006\0287KS{5"))
     (Event
      ((timestamp 263ns) (thread 1) (category 105) (name 111)
-      (arguments ((108 (Pointer 0x1ab97b79c3e9)) (110 (String 111))))
+      (arguments ((108 (Pointer 0x1ab97b79c3e9)) (109 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 290ns) (thread 1) (category 105) (name 111) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 290ns) (thread 1) (category 105) (name 109) (arguments ())
+     ((timestamp 290ns) (thread 1) (category 105) (name 110) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "\006\0287KS{5"))
     (Event
      ((timestamp 290ns) (thread 1) (category 105) (name 111)
-      (arguments ((108 (Pointer 0x4e875e8d5917)) (110 (String 111))))
+      (arguments ((108 (Pointer 0x4e875e8d5917)) (109 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 337ns) (thread 1) (category 105) (name 111) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "\001/p:"))
     (Interned_string (index 112) (value "\001/p:"))
     (Event
      ((timestamp 337ns) (thread 1) (category 105) (name 112)
-      (arguments ((108 (Pointer 0x7d1910749b4d)) (110 (String 112))))
+      (arguments ((108 (Pointer 0x7d1910749b4d)) (109 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 396ns) (thread 1) (category 105) (name 112) (arguments ())
@@ -473,56 +491,63 @@ let%expect_test "with initial returns" =
     (Event
      ((timestamp 396ns) (thread 1) (category 105) (name 113) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value "\001/p:"))
     (Event
      ((timestamp 396ns) (thread 1) (category 105) (name 112)
-      (arguments ((108 (Pointer 0x3218dd4125e6)) (110 (String 112))))
+      (arguments ((108 (Pointer 0x3218dd4125e6)) (109 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 422ns) (thread 1) (category 105) (name 112) (arguments ())
       (event_type Duration_end)))
-    (Interned_string (index 114) (value "\002s\b6t\031L&3"))
-    (Interned_string (index 115) (value true))
-    (Interned_string (index 116) (value inferred_start_time))
+    (Interned_string (index 3) (value "\002s\b6t\031L&3"))
+    (Interned_string (index 114) (value true))
+    (Interned_string (index 115) (value inferred_start_time))
+    (Interned_string (index 116) (value "\002s\b6t\031L&3"))
     (Event
-     ((timestamp 0s) (thread 1) (category 105) (name 114)
+     ((timestamp 0s) (thread 1) (category 105) (name 116)
       (arguments
-       ((108 (Pointer 0x1d23eb1c2889)) (110 (String 114)) (116 (String 115))))
+       ((108 (Pointer 0x1d23eb1c2889)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\015'p\011\004\027BM"))
     (Interned_string (index 117) (value "\015'p\011\004\027BM"))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 117)
       (arguments
-       ((108 (Pointer 0x668b6c8c3735)) (110 (String 117)) (116 (String 115))))
+       ((108 (Pointer 0x668b6c8c3735)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\0188\020"))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 113)
       (arguments
-       ((108 (Pointer 0x4c43bd1036db)) (110 (String 113)) (116 (String 115))))
+       ((108 (Pointer 0x4c43bd1036db)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "\017c\004dl\\"))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 107)
       (arguments
-       ((108 (Pointer 0x70b30bb76ae5)) (110 (String 107)) (116 (String 115))))
+       ((108 (Pointer 0x70b30bb76ae5)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value "+O\002B~h"))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 106)
       (arguments
-       ((108 (Pointer 0x38df7fb74073)) (110 (String 106)) (116 (String 115))))
+       ((108 (Pointer 0x38df7fb74073)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
     (Interned_string (index 118) (value [unknown]))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 118) (arguments ())
       (event_type (Duration_complete (end_time 0s)))))
+    (Interned_string (index 3) (value "\026/"))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 104)
       (arguments
-       ((108 (Pointer 0xd39111cc0c)) (110 (String 104)) (116 (String 115))))
+       ((108 (Pointer 0xd39111cc0c)) (109 (String 3)) (115 (String 114))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 470ns) (thread 1) (category 105) (name 117) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 470ns) (thread 1) (category 105) (name 114) (arguments ())
+     ((timestamp 470ns) (thread 1) (category 105) (name 116) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words)
     |}];
@@ -562,61 +587,69 @@ let%expect_test "time batch spreading" =
       ((pid 1) (tid 2) (process_name ("[pid=1234] [tid=456]"))
        (thread_name (main)))))
     (Interned_string (index 104) (value address))
-    (Interned_string (index 105) (value sub))
-    (Interned_string (index 106) (value symbol))
+    (Interned_string (index 3) (value sub))
+    (Interned_string (index 105) (value symbol))
+    (Interned_string (index 106) (value sub))
     (Interned_string (index 107) (value ""))
     (Event
-     ((timestamp 1ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 1ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 50ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 50ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value sub))
     (Event
-     ((timestamp 50ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 50ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 100ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 100ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value sub))
     (Event
-     ((timestamp 100ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 100ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value sub))
     (Event
-     ((timestamp 100ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 100ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value sub))
     (Event
-     ((timestamp 101ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 101ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value sub))
     (Event
-     ((timestamp 102ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
+     ((timestamp 102ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value main))
     (Event
      ((timestamp 0s) (thread 1) (category 107) (name 103)
-      (arguments ((104 (Pointer 0x0)) (106 (String 103))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
+      (event_type Duration_begin)))
+    (Interned_string (index 3) (value sub))
+    (Event
+     ((timestamp 103ns) (thread 1) (category 107) (name 106)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105))))
-      (event_type Duration_begin)))
-    (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 103ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 103ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 103ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 103ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 103ns) (thread 1) (category 107) (name 105) (arguments ())
+     ((timestamp 103ns) (thread 1) (category 107) (name 106) (arguments ())
       (event_type Duration_end)))
     (Event
      ((timestamp 103ns) (thread 1) (category 107) (name 103) (arguments ())
@@ -663,36 +696,40 @@ let%expect_test "enqueuing events at start" =
      ((timestamp 2ns) (thread 1) (category 105) (name 106) (arguments ())
       (event_type Duration_end)))
     (Interned_string (index 107) (value address))
-    (Interned_string (index 108) (value fn0))
-    (Interned_string (index 109) (value symbol))
-    (Interned_string (index 110) (value true))
-    (Interned_string (index 111) (value inferred_start_time))
+    (Interned_string (index 3) (value fn0))
+    (Interned_string (index 108) (value symbol))
+    (Interned_string (index 109) (value true))
+    (Interned_string (index 110) (value inferred_start_time))
+    (Interned_string (index 111) (value fn0))
     (Event
-     ((timestamp 0s) (thread 1) (category 105) (name 108)
-      (arguments ((107 (Pointer 0x0)) (109 (String 108)) (111 (String 110))))
+     ((timestamp 0s) (thread 1) (category 105) (name 111)
+      (arguments ((107 (Pointer 0x0)) (108 (String 3)) (110 (String 109))))
       (event_type Duration_begin)))
     (Interned_string (index 112) (value [unknown]))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 112) (arguments ())
       (event_type (Duration_complete (end_time 0s)))))
+    (Interned_string (index 3) (value fn1))
     (Interned_string (index 113) (value fn1))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 113)
-      (arguments ((107 (Pointer 0x0)) (109 (String 113)) (111 (String 110))))
+      (arguments ((107 (Pointer 0x0)) (108 (String 3)) (110 (String 109))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value fn2))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 106)
-      (arguments ((107 (Pointer 0x0)) (109 (String 106))))
+      (arguments ((107 (Pointer 0x0)) (108 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value fn3))
     (Event
      ((timestamp 0s) (thread 1) (category 105) (name 104)
-      (arguments ((107 (Pointer 0x0)) (109 (String 104))))
+      (arguments ((107 (Pointer 0x0)) (108 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 3ns) (thread 1) (category 105) (name 113) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 3ns) (thread 1) (category 105) (name 108) (arguments ())
+     ((timestamp 3ns) (thread 1) (category 105) (name 111) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words) |}];
   return ()
@@ -741,29 +778,33 @@ let%expect_test "filtered trace" =
       ((pid 1) (tid 2) (process_name ("[pid=1234] [tid=456]"))
        (thread_name (main)))))
     (Interned_string (index 104) (value address))
-    (Interned_string (index 105) (value base_fn))
-    (Interned_string (index 106) (value symbol))
-    (Interned_string (index 107) (value true))
-    (Interned_string (index 108) (value inferred_start_time))
+    (Interned_string (index 3) (value base_fn))
+    (Interned_string (index 105) (value symbol))
+    (Interned_string (index 106) (value true))
+    (Interned_string (index 107) (value inferred_start_time))
+    (Interned_string (index 108) (value base_fn))
     (Interned_string (index 109) (value ""))
     (Event
-     ((timestamp 4ns) (thread 1) (category 109) (name 105)
-      (arguments ((104 (Pointer 0x0)) (106 (String 105)) (108 (String 107))))
+     ((timestamp 4ns) (thread 1) (category 109) (name 108)
+      (arguments ((104 (Pointer 0x0)) (105 (String 3)) (107 (String 106))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value container))
     (Interned_string (index 110) (value container))
     (Event
      ((timestamp 4ns) (thread 1) (category 109) (name 110)
-      (arguments ((104 (Pointer 0x0)) (106 (String 110)) (108 (String 107))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3)) (107 (String 106))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value start_trigger))
     (Interned_string (index 111) (value start_trigger))
     (Event
      ((timestamp 4ns) (thread 1) (category 109) (name 111)
-      (arguments ((104 (Pointer 0x0)) (106 (String 111))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
+    (Interned_string (index 3) (value fn0))
     (Interned_string (index 112) (value fn0))
     (Event
      ((timestamp 5ns) (thread 1) (category 109) (name 112)
-      (arguments ((104 (Pointer 0x0)) (106 (String 112))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 6ns) (thread 1) (category 109) (name 112) (arguments ())
@@ -771,10 +812,11 @@ let%expect_test "filtered trace" =
     (Event
      ((timestamp 7ns) (thread 1) (category 109) (name 111) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value fn1))
     (Interned_string (index 113) (value fn1))
     (Event
      ((timestamp 8ns) (thread 1) (category 109) (name 113)
-      (arguments ((104 (Pointer 0x0)) (106 (String 113))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 9ns) (thread 1) (category 109) (name 113) (arguments ())
@@ -782,16 +824,17 @@ let%expect_test "filtered trace" =
     (Event
      ((timestamp 10ns) (thread 1) (category 109) (name 110) (arguments ())
       (event_type Duration_end)))
+    (Interned_string (index 3) (value fn2))
     (Interned_string (index 114) (value fn2))
     (Event
      ((timestamp 11ns) (thread 1) (category 109) (name 114)
-      (arguments ((104 (Pointer 0x0)) (106 (String 114))))
+      (arguments ((104 (Pointer 0x0)) (105 (String 3))))
       (event_type Duration_begin)))
     (Event
      ((timestamp 12ns) (thread 1) (category 109) (name 114) (arguments ())
       (event_type Duration_end)))
     (Event
-     ((timestamp 13ns) (thread 1) (category 109) (name 105) (arguments ())
+     ((timestamp 13ns) (thread 1) (category 109) (name 108) (arguments ())
       (event_type Duration_end)))
     (Error No_more_words) |}];
   return ()
