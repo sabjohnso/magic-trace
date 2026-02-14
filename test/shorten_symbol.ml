@@ -99,3 +99,13 @@ let%expect_test "lambda expression" =
   test "foo()::{lambda(int)#1}::operator()(int)";
   [%expect {| foo()::{lambda(int)#1}::operator() |}]
 ;;
+
+let%expect_test "unknown symbol with dso in brackets" =
+  test "[unknown @ -0x50ffef00 ([unknown])]";
+  [%expect {| [unknown @ -0x50ffef00 ([unknown])] |}]
+;;
+
+let%expect_test "unknown symbol with named dso in brackets" =
+  test "[unknown @ 0x7f5c0bf90df0 (/usr/lib64/libm-2.28.so)]";
+  [%expect {| [unknown @ 0x7f5c0bf90df0 (/usr/lib64/libm-2.28.so)] |}]
+;;

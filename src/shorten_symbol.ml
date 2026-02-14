@@ -54,11 +54,11 @@ let shorten s =
     let j = ref 0 in
     while !j < rlen do
       let c = result.[!j] in
-      if c = '{'
+      if c = '{' || c = '['
       then (
         incr depth;
         incr j)
-      else if c = '}'
+      else if c = '}' || c = ']'
       then (
         decr depth;
         incr j)
